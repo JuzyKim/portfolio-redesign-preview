@@ -22,8 +22,8 @@ if (host) {
     let pulseStartedAt = -10000;
 
     scene.background = null;
-    camera.position.set(mobile ? 0.1 : 0.12, 0.05, mobile ? 11.6 : 10.8);
-    camera.lookAt(mobile ? 0.9 : 0.7, 0.05, 0);
+    camera.position.set(0, 0.04, mobile ? 11.6 : 10.8);
+    camera.lookAt(0, 0.04, 0);
 
     const ambient = new THREE.HemisphereLight("#f5f3ce", "#460007", 2.1);
     scene.add(ambient);
@@ -41,7 +41,7 @@ if (host) {
     scene.add(tree);
 
     const growth = tree.userData.growthAnimations || [];
-    const cameraTarget = new THREE.Vector3(mobile ? 0.9 : 0.7, 0.05, 0);
+    const cameraTarget = new THREE.Vector3(0, 0.04, 0);
     const cameraStartZ = mobile ? 11.6 : 10.8;
     const cameraEndZ = mobile ? 10.2 : 9.2;
 
@@ -162,7 +162,7 @@ if (host) {
       if (!reducedMotion.matches) return;
       applyGrowth(4);
       tree.scale.setScalar(baseScale);
-      camera.position.set(mobile ? 0.1 : 0.12, 0.05, cameraEndZ);
+      camera.position.set(0, 0.04, cameraEndZ);
       camera.lookAt(cameraTarget);
       tree.rotation.set(0, 0, 0);
       tree.position.y = -0.06;
@@ -184,8 +184,9 @@ if (host) {
         pointer.x += (pointer.targetX - pointer.x) * 0.035;
         pointer.y += (pointer.targetY - pointer.y) * 0.035;
 
-        tree.rotation.y = pointer.x * 0.095 + Math.sin(elapsed * 0.32) * 0.018 + pulse * 0.045;
-        tree.rotation.z = pointer.y * 0.035 + Math.sin(elapsed * 0.48) * 0.009;
+        tree.rotation.y = pointer.x * 0.22 + Math.sin(elapsed * 0.32) * 0.018 + pulse * 0.045;
+        tree.rotation.x = -pointer.y * 0.075 + Math.sin(elapsed * 0.26) * 0.008;
+        tree.rotation.z = pointer.y * 0.065 + Math.sin(elapsed * 0.48) * 0.009;
         tree.position.y = -0.06 + Math.sin(elapsed * 0.58) * 0.035;
 
         floaters.forEach((object) => {
@@ -202,12 +203,12 @@ if (host) {
           object.rotation.y += object === draggedObject ? 0 : 0.004;
         });
 
-        camera.position.x += ((mobile ? 0.1 : 0.12) + pointer.x * 0.16 - camera.position.x) * 0.024;
-        camera.position.y += (0.05 - pointer.y * 0.09 - camera.position.y) * 0.024;
+        camera.position.x += (pointer.x * (mobile ? 0.2 : 0.34) - camera.position.x) * 0.035;
+        camera.position.y += (0.04 - pointer.y * (mobile ? 0.14 : 0.22) - camera.position.y) * 0.035;
         camera.position.z += (cameraStartZ - (cameraStartZ - cameraEndZ) * intro - pulse * 0.22 - camera.position.z) * 0.026;
         camera.lookAt(
-          cameraTarget.x + pointer.x * 0.055,
-          cameraTarget.y - pointer.y * 0.035,
+          cameraTarget.x + pointer.x * (mobile ? 0.08 : 0.16),
+          cameraTarget.y - pointer.y * (mobile ? 0.06 : 0.11),
           cameraTarget.z
         );
       },

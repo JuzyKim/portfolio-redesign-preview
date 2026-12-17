@@ -4,13 +4,13 @@ export function createBloomingTree(THREE, options = {}) {
   tree.name = "PortfolioBloomingTree";
 
   const branchMaterial = new THREE.MeshStandardMaterial({
-    color: "#5b5e28",
+    color: "#640011",
     roughness: 0.7,
     metalness: 0.02
   });
   const leafMaterials = [
     new THREE.MeshStandardMaterial({ color: "#5b5e28", roughness: 0.62 }),
-    new THREE.MeshStandardMaterial({ color: "#f5f3ce", roughness: 0.58 }),
+    new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.58 }),
     new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.52 })
   ];
   const flowerMaterials = [
@@ -126,7 +126,7 @@ export function createBloomingTree(THREE, options = {}) {
   sculpture.userData.growthAnimations = growthAnimations;
   sculpture.add(tree);
   sculpture.scale.setScalar(mobile ? 0.78 : 1);
-  sculpture.position.set(mobile ? 1.15 : 2.1, -0.06, 0);
+  sculpture.position.set(0, -0.06, 0);
 
   return sculpture;
 }
