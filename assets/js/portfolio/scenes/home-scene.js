@@ -25,14 +25,14 @@ if (host) {
     camera.position.set(0, 0.04, mobile ? 11.6 : 10.8);
     camera.lookAt(0, 0.04, 0);
 
-    const ambient = new THREE.HemisphereLight("#f5f3ce", "#460007", 2.1);
+    const ambient = new THREE.HemisphereLight("#f5d84e", "#460007", 2.1);
     scene.add(ambient);
 
     const keyLight = new THREE.DirectionalLight("#f5d84e", 2.2);
     keyLight.position.set(-3.5, 5, 5);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight("#f5f3ce", 1.05);
+    const fillLight = new THREE.DirectionalLight("#f5d84e", 1.05);
     fillLight.position.set(4, 1, -3);
     scene.add(fillLight);
 
@@ -47,7 +47,7 @@ if (host) {
 
     const floaterMaterials = [
       new THREE.MeshStandardMaterial({ color: "#f5d84e", metalness: 0.08, roughness: 0.42 }),
-      new THREE.MeshStandardMaterial({ color: "#f5f3ce", metalness: 0.03, roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: "#f5d84e", metalness: 0.03, roughness: 0.5 }),
       new THREE.MeshStandardMaterial({ color: "#640011", metalness: 0.08, roughness: 0.4 })
     ];
     const floaterDefinitions = mobile
