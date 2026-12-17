@@ -1242,3 +1242,5 @@ body.s-contact{background:#460007;color:#f5d84e;--ink:#f5d84e;--paper:#460007;--
 @media(prefers-reduced-motion:reduce){
   .s-contact .contact-link,.s-contact .contact-flower-trigger,.s-contact .contact-form-flower{transition:none}
 }
+
+.page-transition[data-transition-kind="contact"]{background:#f5d84e}
