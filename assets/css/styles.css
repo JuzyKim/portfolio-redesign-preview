@@ -1244,3 +1244,6 @@ body.s-contact{background:#460007;color:#f5d84e;--ink:#f5d84e;--paper:#460007;--
 }
 
 .page-transition[data-transition-kind="contact"]{background:#f5d84e}
+
+.s-portfolio .portfolio-end-actions{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+@media(max-width:760px){.s-portfolio .portfolio-end-actions{align-items:flex-start;flex-direction:column;gap:.4rem}}
