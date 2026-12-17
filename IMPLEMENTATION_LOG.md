@@ -94,3 +94,19 @@
 - Corrected Reset behavior: the dedicated garden now remains empty after reset, including after reload.
 - Added a Home CTA and routed Bloom navigation entries on all existing portfolio pages to the dedicated scene.
 - Checks: JavaScript syntax checked for the new scene module; repository structure and branch updates verified. Live browser visual QA is still pending.
+
+
+## 2026-12-17 — Stage 7: dedicated Portfolio index scene
+- Created portfolio.html as a separate full-screen Portfolio experience, with an animated 3D sculpture, a horizontal gallery of six numbered creative directions, and direct links to the existing category pages.
+- Added assets/js/portfolio/scenes/portfolio-scene.js for the floating, pointer-responsive 3D sculpture. Its materials use the approved burgundy/red and yellow palette only.
+- Added assets/js/portfolio/portfolio-gallery.js with previous/next controls, keyboard arrow navigation, scroll snapping and responsive horizontal scrolling.
+- Added scoped Portfolio styling and a Home invitation to enter the new Portfolio page. The six category cards use abstract graphic compositions rather than fabricated project imagery.
+- Added Portfolio to the shared menu on all existing pages and connected the page transition route.
+- Created the isolated portfolio-redesign branch in the preview repository from the current preview baseline. The main branch was not modified.
+- Static checks: all 10 HTML pages have no duplicate IDs; every local .html link resolves to an existing page; the shared CSS has balanced braces; both Portfolio modules and all referenced page assets are present.
+- Browser-level visual QA is still outstanding. The GitHub Pages deployment workflow was changed on this branch to deploy portfolio-redesign; the latest Actions run reported failure and needs diagnosis before the preview URL can be considered current.
+
+## Next
+- Diagnose the Pages deployment failure without changing main.
+- Review the Home, About, Emotion in Bloom and Portfolio scenes in a real browser at desktop and mobile sizes.
+- Continue with the full-screen Contact transformation scene after the Portfolio composition is reviewed.
