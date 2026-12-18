@@ -9,13 +9,13 @@ export function createBloomingTree(THREE, options = {}) {
     metalness: 0.02
   });
   const leafMaterials = [
-    new THREE.MeshStandardMaterial({ color: "#460007", roughness: 0.62 }),
-    new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.58 }),
-    new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.52 })
+    new THREE.MeshStandardMaterial({ color: "#5b5e28", roughness: 0.62 }),
+    new THREE.MeshStandardMaterial({ color: "#f5f3ce", roughness: 0.58 }),
+    new THREE.MeshStandardMaterial({ color: "#f5f3ce", roughness: 0.52 })
   ];
   const flowerMaterials = [
-    new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.42 }),
-    new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.42 })
+    new THREE.MeshStandardMaterial({ color: "#f5f3ce", roughness: 0.42 }),
+    new THREE.MeshStandardMaterial({ color: "#f5f3ce", roughness: 0.42 })
   ];
   const flowerCenter = new THREE.MeshStandardMaterial({
     color: "#640011",
@@ -115,7 +115,7 @@ export function createBloomingTree(THREE, options = {}) {
   addFlower(0.2, 1.35, 0.5, 0.52, 0);
 
   const orbitMaterial = new THREE.MeshBasicMaterial({
-    color: "#f5d84e",
+    color: "#f5f3ce",
     transparent: true,
     opacity: 0.72
   });

@@ -7,18 +7,18 @@ if (host) {
   mountThreeScene(host, ({ THREE, scene, camera, mobile }) => {
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const sculpture = new THREE.Group();
-    const palette = ["#f5d84e", "#640011", "#460007"];
-    const gold = new THREE.MeshStandardMaterial({ color: palette[0], metalness: 0.55, roughness: 0.28, emissive: "#f5d84e", emissiveIntensity: 0.08 });
+    const palette = ["#f5f3ce", "#640011", "#5b5e28"];
+    const cream = new THREE.MeshStandardMaterial({ color: palette[0], metalness: 0.55, roughness: 0.28, emissive: "#f5f3ce", emissiveIntensity: 0.08 });
     const red = new THREE.MeshStandardMaterial({ color: palette[1], metalness: 0.25, roughness: 0.42 });
-    const deepRed = new THREE.MeshStandardMaterial({ color: palette[2], metalness: 0.18, roughness: 0.5 });
+    const olive = new THREE.MeshStandardMaterial({ color: palette[2], metalness: 0.18, roughness: 0.5 });
 
     camera.position.set(mobile ? 0.2 : 0.45, 0.15, mobile ? 10.8 : 9.6);
     camera.lookAt(0.7, 0, 0);
-    scene.add(new THREE.HemisphereLight("#f5d84e", "#460007", 1.55));
-    const key = new THREE.DirectionalLight("#f5d84e", 2.6);
+    scene.add(new THREE.HemisphereLight("#f5f3ce", "#640011", 1.55));
+    const key = new THREE.DirectionalLight("#f5f3ce", 2.6);
     key.position.set(-4, 5, 6);
     scene.add(key);
-    const rim = new THREE.PointLight("#f5d84e", 18, 16);
+    const rim = new THREE.PointLight("#f5f3ce", 18, 16);
     rim.position.set(4, 1, -2);
     scene.add(rim);
 
@@ -29,7 +29,7 @@ if (host) {
     for (let i = 0; i < 4; i++) {
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(1.35 + i * 0.18, i % 2 ? 0.018 : 0.032, 8, 120),
-        i % 2 ? red : gold
+        i % 2 ? red : cream
       );
       ring.rotation.set(0.6 + i * 0.48, 0.2 + i * 0.35, i * 0.7);
       sculpture.add(ring);
@@ -39,13 +39,13 @@ if (host) {
       const angle = (i / 6) * Math.PI * 2;
       const orb = new THREE.Mesh(
         new THREE.SphereGeometry(i % 2 ? 0.12 : 0.18, 20, 14),
-        i % 2 ? gold : deepRed
+        i % 2 ? cream : olive
       );
       orb.position.set(Math.cos(angle) * 2.05, Math.sin(angle) * 1.15, Math.sin(angle * 2) * 0.55);
       sculpture.add(orb);
     }
 
-    const outer = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.012, 6, 160), gold);
+    const outer = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.012, 6, 160), cream);
     outer.rotation.set(1.1, 0.2, 0.45);
     sculpture.add(outer);
     sculpture.position.set(mobile ? 1.65 : 2.35, -0.05, 0);

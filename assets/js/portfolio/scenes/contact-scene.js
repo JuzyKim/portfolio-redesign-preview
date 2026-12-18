@@ -9,8 +9,8 @@ if (host) {
     const flower = new THREE.Group();
     const petals = [];
     const red = new THREE.MeshStandardMaterial({ color: "#640011", roughness: 0.38, metalness: 0.2 });
-    const yellow = new THREE.MeshStandardMaterial({ color: "#f5d84e", roughness: 0.32, metalness: 0.35, emissive: "#f5d84e", emissiveIntensity: 0.06 });
-    const deep = new THREE.MeshStandardMaterial({ color: "#460007", roughness: 0.55 });
+    const yellow = new THREE.MeshStandardMaterial({ color: "#f5f3ce", roughness: 0.32, metalness: 0.35, emissive: "#f5f3ce", emissiveIntensity: 0.06 });
+    const deep = new THREE.MeshStandardMaterial({ color: "#5b5e28", roughness: 0.55 });
     const center = new THREE.Mesh(new THREE.SphereGeometry(0.42, 28, 20), yellow);
     flower.add(center);
 
@@ -51,16 +51,16 @@ if (host) {
     }
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
-    const particleMaterial = new THREE.PointsMaterial({ color: "#f5d84e", size: mobile ? 0.045 : 0.06, transparent: true, opacity: 0.72 });
+    const particleMaterial = new THREE.PointsMaterial({ color: "#f5f3ce", size: mobile ? 0.045 : 0.06, transparent: true, opacity: 0.72 });
     const particles = new THREE.Points(particleGeometry, particleMaterial);
 
     camera.position.set(mobile ? 0.2 : 0.6, 0.1, mobile ? 10.5 : 9.2);
     camera.lookAt(0.65, 0, 0);
-    scene.add(new THREE.HemisphereLight("#f5d84e", "#460007", 1.65));
-    const key = new THREE.DirectionalLight("#f5d84e", 2.8);
+    scene.add(new THREE.HemisphereLight("#f5f3ce", "#640011", 1.65));
+    const key = new THREE.DirectionalLight("#f5f3ce", 2.8);
     key.position.set(-4, 5, 5);
     scene.add(key);
-    const fill = new THREE.PointLight("#f5d84e", 16, 14);
+    const fill = new THREE.PointLight("#f5f3ce", 16, 14);
     fill.position.set(3, 1, -2);
     scene.add(fill);
 

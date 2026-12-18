@@ -1,6 +1,6 @@
 # Zhuldyz Tashbolat — MMS102 Multimedia Portfolio
 
-A multi-page personal multimedia portfolio built with HTML, CSS and JavaScript. It keeps the original burgundy / cherry / olive / cream visual identity and uses separate HTML pages for the required sections.
+A multi-page personal multimedia portfolio built with HTML, CSS and JavaScript. The three base colours are cherry (`#640011`), olive (`#5b5e28`) and pale yellow (`#f5f3ce`). Pale yellow text is used on cherry or olive surfaces, and cherry text on pale yellow. The 3D lighting produces natural variations of the palette. Project images and videos keep their own colours.
 
 ## Project structure
 

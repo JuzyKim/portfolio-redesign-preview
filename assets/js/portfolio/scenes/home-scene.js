@@ -62,7 +62,7 @@ if (host) {
     let hoveredObject = null;
     let pulseStartedAt = -10000;
 
-    scene.background = new THREE.Color("#460007");
+    scene.background = new THREE.Color("#640011");
     const cameraTarget = new THREE.Vector3(0, 0, 0);
     camera.fov = 38;
     camera.updateProjectionMatrix();
@@ -73,12 +73,12 @@ if (host) {
     camera.position.set(0, cameraBaseY, cameraEndZ);
     camera.lookAt(cameraTarget);
 
-    scene.fog = new THREE.FogExp2("#460007", 0.026);
+    scene.fog = new THREE.FogExp2("#640011", 0.026);
     scene.add(new THREE.HemisphereLight("#f5f3ce", "#640011", 1.15));
     const keyLight = new THREE.DirectionalLight("#f5f3ce", 1.95);
     keyLight.position.set(-3.5, 5, 5);
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight("#f5d84e", 0.8);
+    const fillLight = new THREE.DirectionalLight("#f5f3ce", 0.8);
     fillLight.position.set(4, 1, -3);
     scene.add(fillLight);
 
@@ -99,10 +99,9 @@ if (host) {
     floorCanvas.width = floorCanvas.height = 512;
     const floorCtx = floorCanvas.getContext("2d");
     const floorLight = floorCtx.createRadialGradient(258, 256, 8, 256, 256, 250);
-    floorLight.addColorStop(0, "#8a2330");
-    floorLight.addColorStop(.26, "#640011");
-    floorLight.addColorStop(.65, "#520009");
-    floorLight.addColorStop(1, "#460007");
+    floorLight.addColorStop(0, "#5b5e28");
+    floorLight.addColorStop(.16, "#640011");
+    floorLight.addColorStop(1, "#640011");
     floorCtx.fillStyle = floorLight;
     floorCtx.fillRect(0, 0, 512, 512);
     const floorTexture = new THREE.CanvasTexture(floorCanvas);
@@ -118,7 +117,7 @@ if (host) {
       color: "#640011", roughness: 0.87, metalness: 0.04
     });
     const markMaterial = new THREE.MeshStandardMaterial({
-      color: "#f5d84e", roughness: 0.55, metalness: 0.12
+      color: "#f5f3ce", roughness: 0.55, metalness: 0.12
     });
     function makeMark(x, z, height, angle) {
       const group = new THREE.Group();
@@ -153,9 +152,9 @@ if (host) {
     shadowCanvas.width = shadowCanvas.height = 128;
     const ctx = shadowCanvas.getContext("2d");
     const gradient = ctx.createRadialGradient(64, 64, 5, 64, 64, 64);
-    gradient.addColorStop(0, "rgba(28,0,6,.85)");
-    gradient.addColorStop(0.4, "rgba(28,0,6,.5)");
-    gradient.addColorStop(1, "rgba(28,0,6,0)");
+    gradient.addColorStop(0, "rgba(100,0,17,.85)");
+    gradient.addColorStop(0.4, "rgba(100,0,17,.5)");
+    gradient.addColorStop(1, "rgba(100,0,17,0)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 128, 128);
     const shadow = new THREE.Mesh(
@@ -163,6 +162,7 @@ if (host) {
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas),
         transparent: true, depthWrite: false })
     );
+    shadow.material.map.colorSpace = THREE.SRGBColorSpace;
     shadow.rotation.x = -Math.PI / 2;
     shadow.visible = false;
     scene.add(shadow);
@@ -187,7 +187,7 @@ if (host) {
 
     const treeAssetUrl = new URL("../../../models/Willow_01.glb", import.meta.url).href;
     host.dataset.treeStatus = "loading";
-    import("../models/willow.js?v=willow-immersive-20261218").then(({ loadWillow }) =>
+    import("../models/willow.js?v=three-colours-1").then(({ loadWillow }) =>
       loadWillow(THREE, treeAssetUrl)).then((model) => {
       if (disposed) {
         model.traverse((o) => {
@@ -227,14 +227,14 @@ if (host) {
     });
 
     const floaterMaterials = [
-      new THREE.MeshStandardMaterial({ color: "#f5d84e", metalness: 0.08, roughness: 0.42 }),
-      new THREE.MeshStandardMaterial({ color: "#f5d84e", metalness: 0.03, roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: "#f5f3ce", metalness: 0.08, roughness: 0.42 }),
+      new THREE.MeshStandardMaterial({ color: "#5b5e28", metalness: 0.03, roughness: 0.5 }),
       new THREE.MeshStandardMaterial({ color: "#640011", metalness: 0.08, roughness: 0.4 })
     ];
     const floaterDefinitions = mobile
       ? [
           { geometry: new THREE.OctahedronGeometry(0.14, 0), position: [-1.05, 1.75, -0.7], material: 0 },
-          { geometry: new THREE.TorusGeometry(0.14, 0.025, 8, 28), position: [1.10, -1.4, 1.6], material: 1 }
+          { geometry: new THREE.TorusGeometry(0.14, 0.025, 8, 28), position: [.87, -1.42, 1.18], material: 1 }
         ]
       : [
           { geometry: new THREE.OctahedronGeometry(0.37, 0), position: [-4.0, 1.45, 1.0], material: 0 },

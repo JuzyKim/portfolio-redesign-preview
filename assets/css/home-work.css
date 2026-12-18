@@ -1,22 +1,11 @@
-@font-face {
-  font-family: 'Anton Home';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../fonts/anton-latin.woff2') format('woff2');
-}
 /* Home gallery — the Portfolio's editorial cards, animated as separate layers. */
 .home-work {
-  --display: 'Anton Home', Anton, Impact, 'Arial Narrow', sans-serif;
-  --work-yellow: #f5d84e;
-  --work-burgundy: #460007;
-  --work-red: #640011;
   --work-gutter: clamp(1rem, 3.2vw, 3.75rem);
   --work-gap: clamp(12px, 1.2vw, 20px);
-  background: var(--work-burgundy);
-  color: var(--work-yellow);
+  background: var(--cher);
+  color: var(--lem);
   padding: clamp(3rem, 6vw, 6rem) 0 2.25rem;
-  border-top: 1px solid rgba(245,216,78,.32);
+  border-top: 1px solid rgba(245,243,206,.32);
   overflow: hidden;
 }
 .home-work-heading {
@@ -28,7 +17,7 @@
 }
 .home-work-heading h2 {
   font-size: clamp(3.8rem, 8.7vw, 9rem);
-  line-height: .82;
+  line-height: .91;
   margin: .65rem 0 0;
 }
 .home-work-heading .eyebrow {color: inherit}
@@ -42,21 +31,21 @@
   font-size: 1.35rem; line-height: 1;
   cursor: pointer; transition: background .23s,color .23s,transform .23s;
 }
-.home-work-controls button:hover:not(:disabled) {background:var(--work-yellow);color:var(--work-burgundy);transform:translateY(-3px)}
+.home-work-controls button:hover:not(:disabled) {background:var(--lem);color:var(--cher);transform:translateY(-3px)}
 .home-work-controls button:disabled {opacity:.3;cursor:default}
 .home-work-gallery {
   display:flex; align-items:stretch; gap:var(--work-gap);
   overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
   scroll-padding-inline:var(--work-gutter); scroll-snap-type:x mandatory;
-  scrollbar-width:thin; scrollbar-color:var(--work-yellow) var(--work-burgundy);
+  scrollbar-width:thin; scrollbar-color:var(--lem) var(--cher);
   padding: 0 var(--work-gutter) 1.5rem;
   -webkit-overflow-scrolling:touch;
 }
 .home-work-gallery.is-dragging {scroll-snap-type:none;cursor:grabbing;user-select:none}
 .home-work-gallery.is-dragging * {cursor:grabbing}
 .home-work-card {
-  --card-bg: var(--work-yellow);
-  --card-ink: var(--work-burgundy);
+  --card-bg: var(--lem);
+  --card-ink: var(--cher);
   --mx: 0px; --my: 0px;
   position:relative; isolation:isolate;
   display:flex; flex-direction:column; justify-content:space-between;
@@ -66,11 +55,12 @@
   overflow:hidden;
   padding:clamp(1.2rem,2.15vw,2.5rem);
   background:var(--card-bg);color:var(--card-ink);
-  border:1px solid var(--work-yellow); text-decoration:none;
+  border:1px solid var(--lem); text-decoration:none;
   -webkit-user-drag:none;
 }
-.home-work-card:nth-child(even) {--card-bg:var(--work-red);--card-ink:var(--work-yellow)}
-.home-work-card:focus-visible {outline:3px solid var(--work-yellow);outline-offset:-5px}
+.home-work-card:nth-child(even) {--card-bg:var(--cher);--card-ink:var(--lem)}
+.home-work-card.work-audio {--card-bg:var(--olive);--card-ink:var(--lem)}
+.home-work-card:focus-visible {outline:3px solid var(--card-ink);outline-offset:-5px}
 .home-work-top {
   display:flex; align-items:center; justify-content:space-between;
   position:relative;z-index:3; font-size:12px;letter-spacing:.12em
@@ -82,12 +72,13 @@
   position:relative;z-index:2;pointer-events:none
 }
 .home-work-copy strong {
-  font:400 clamp(3.4rem,7.2vw,8.3rem)/.83 var(--display);
+  font:400 clamp(3.4rem,7.2vw,8.3rem)/.91 var(--display);
   text-transform:uppercase;letter-spacing:-.025em;
   /* Preserve the layered poster look, keeping the letters readable where the artwork passes behind. */
-  text-shadow: -1.5px -1.5px var(--card-bg), 1.5px -1.5px var(--card-bg), -1.5px 1.5px var(--card-bg), 1.5px 1.5px var(--card-bg);
+  paint-order: stroke fill;
+  -webkit-text-stroke: .065em var(--card-bg);
 }
-.home-work-copy small {font-size:clamp(8px,.65vw,11px);letter-spacing:.095em;text-transform:uppercase;background:var(--card-bg);padding:2px 0}
+.home-work-copy small {font-size:clamp(9px,.7vw,12px);letter-spacing:.095em;text-transform:uppercase;background:var(--card-bg);padding:2px 0}
 .home-work-art {
   position:absolute;inset:12% 8% 17% 14%;z-index:1;
   pointer-events:none;display:block;
@@ -117,7 +108,7 @@
 .home-work-art .work-cross {--mark:url('../images/objects/bloom-cross-cream.png');--swing:14deg}
 .home-work-art .work-waves {--mark:url('../images/objects/bloom-wave-lines.png');--swing:7deg}
 .home-work-art .work-grid {--mark:url('../images/objects/bloom-grid-cream.png');--swing:7deg}
-.home-work-art .work-flower-cream,.home-work-art .work-flower-burgundy {background:var(--flower) center/contain no-repeat;mask:none;-webkit-mask:none;--swing:16deg}
+.home-work-art .work-flower-cream,.home-work-art .work-flower-burgundy {filter:url("../images/garden-inks.svg#duotone");background:var(--flower) center/contain no-repeat;mask:none;-webkit-mask:none;--swing:16deg}
 .work-flower-cream {--flower:url('../images/objects/bloom-flower-cream.png')}
 .work-flower-burgundy {--flower:url('../images/objects/bloom-flower-burgundy.png')}
 .work-image .work-orbit {--size:54%;left:31%;top:5%}
