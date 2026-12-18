@@ -12,3 +12,8 @@ in this repository. The web version uses the portfolio palette instead.
 The GLB uses KHR_draco_mesh_compression (14-bit positions). A viewer needs
 a Draco decoder. Both the FBX and GLB are regular Git files and come with
 a normal clone. No Git LFS download or build step is needed.
+
+Willow_01-preview.webp is a transparent render of the same GLB used while
+the interactive model loads, or when WebGL is unavailable. Home applies
+a golden material palette and a simple tapered leaf opacity mask because
+the referenced original texture images were not included.
