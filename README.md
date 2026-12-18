@@ -25,6 +25,10 @@ python -m http.server 8000
 
 Then open `http://localhost:8000` in a browser. Stop the server with `Ctrl+C`.
 
+## Background music
+
+[Under the Willow](assets/audio/under-the-willow.mp3) is an original 80-second instrumental loop made for this site with AI assistance. Its synthesized keys, sustained chords, leaf sounds and bird calls were rendered in Python with NumPy and SciPy, then encoded as a stereo MP3 with FFmpeg. It is separate from the student projects on the Audio Editing page. The file is stored directly in Git and does not require Git LFS.
+
 ## Add your portfolio media
 
 The image, video and audio cards are prepared as placeholders. Add your own files using these names, or update the relative paths in the relevant HTML page.
