@@ -2,7 +2,7 @@ import { FBXLoader } from "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/j
 
 /**
  * Load the supplied authored tree model and normalize it to the Home scene.
- * Returns null on load failure so the scene can keep its procedural fallback.
+ * Rejects on failure; the Home scene does not substitute another tree.
  */
 export function loadFbxTree(THREE, url, { mobile = false } = {}) {
   return new Promise((resolve, reject) => {
@@ -45,6 +45,12 @@ export function loadFbxTree(THREE, url, { mobile = false } = {}) {
       } catch (error) {
         reject(error);
       }
-    }, undefined, reject);
+    }, (event) => {
+      if (event.lengthComputable) {
+        window.dispatchEvent(new CustomEvent("portfolio:authored-tree-progress", {
+          detail: { loaded: event.loaded, total: event.total, progress: event.loaded / event.total }
+        }));
+      }
+    }, (error) => reject(error instanceof Error ? error : new Error("Unable to load the Willow FBX asset.")));
   });
 }
