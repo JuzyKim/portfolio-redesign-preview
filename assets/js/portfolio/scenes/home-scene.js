@@ -1,5 +1,4 @@
 import { mountThreeScene } from "../core/scene-runtime.js";
-import { createBloomingTree } from "../models/blooming-tree.js";
 import { loadFbxTree } from "../models/fbx-tree-loader.js";
 
 const host = document.querySelector("[data-scene-host='home']");
@@ -37,22 +36,30 @@ if (host) {
     fillLight.position.set(4, 1, -3);
     scene.add(fillLight);
 
-    let tree = createBloomingTree(THREE, { mobile });
+    // Use the supplied FBX as the only tree. A procedural substitute hid FBX
+    // loading failures and made it look as if the authored model was ignored.
+    let tree = new THREE.Group();
     tree.scale.setScalar(baseScale * 0.92);
     scene.add(tree);
 
-    // Keep the procedural tree as a safe fallback while the authored FBX loads.
-    loadFbxTree(THREE, "assets/models/Willow_01.FBX", { mobile }).then((fbxTree) => {
-      if (!fbxTree) return;
+    const treeAssetUrl = new URL("../../../models/Willow_01.FBX", import.meta.url).href;
+    const growth = [];
+
+    loadFbxTree(THREE, treeAssetUrl, { mobile }).then((fbxTree) => {
       scene.remove(tree);
       tree = fbxTree;
       tree.scale.setScalar(baseScale * 0.92);
       scene.add(tree);
+      window.dispatchEvent(new CustomEvent("portfolio:authored-tree-ready", {
+        detail: { available: true, url: treeAssetUrl }
+      }));
+      console.info("Authored Willow FBX loaded.", treeAssetUrl);
     }).catch((error) => {
-      console.warn("Authored tree FBX could not be loaded; using fallback tree.", error);
+      console.error("Authored Willow FBX failed to load.", treeAssetUrl, error);
+      window.dispatchEvent(new CustomEvent("portfolio:authored-tree-ready", {
+        detail: { available: false, url: treeAssetUrl, message: String(error?.message || error) }
+      }));
     });
-
-    const growth = tree.userData.growthAnimations || [];
     const cameraTarget = new THREE.Vector3(0, 0.04, 0);
     const cameraStartZ = mobile ? 11.6 : 10.8;
     const cameraEndZ = mobile ? 10.2 : 9.2;
