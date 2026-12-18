@@ -37,13 +37,15 @@ export async function loadWillow(THREE, url) {
         // Vary the golden tones across the original canopy to retain depth.
         const positions = mesh.geometry.attributes.position;
         const colors = new Uint8Array(positions.count * 3);
-        const low = new THREE.Color("#e3ae32");
-        const high = new THREE.Color("#f5f3ce");
+        const low = new THREE.Color("#9b5a17");
+        const high = new THREE.Color("#f5d84e");
         const color = new THREE.Color();
         for (let i = 0; i < positions.count; i++) {
           const x = positions.getX(i), y = positions.getY(i), z = positions.getZ(i);
           const variation = Math.sin(x * 2.4 + z * 1.7) * Math.cos(y * 2.3 - z);
-          color.copy(low).lerp(high, 0.30 + variation * 0.24);
+          const perimeter = Math.min(1, Math.hypot(x, z) / 2.8);
+          const crown = Math.max(0, Math.min(1, y / 4.8));
+          color.copy(low).lerp(high, 0.29 + perimeter * 0.38 + crown * 0.14 + variation * 0.16);
           colors[i * 3] = Math.round(color.r * 255);
           colors[i * 3 + 1] = Math.round(color.g * 255);
           colors[i * 3 + 2] = Math.round(color.b * 255);

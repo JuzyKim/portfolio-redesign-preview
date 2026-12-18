@@ -4,6 +4,47 @@ import { mountThreeScene } from "../core/scene-runtime.js";
 const host = document.querySelector("[data-scene-host='home']");
 const hero = document.querySelector(".s-home .hero");
 
+// Keep scrolling native and use the visible portion of the opening scene
+// to drive camera movement and the dissolve into the portfolio title.
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let sceneScroll = 0;
+let scrollFrame = 0;
+const clamp01 = (value) => Math.min(1, Math.max(0, value));
+const smooth = (min, max, value) => {
+  const t = clamp01((value - min) / (max - min));
+  return t * t * (3 - 2 * t);
+};
+const sceneHeader = document.querySelector(".bar");
+
+function syncHomeScroll() {
+  scrollFrame = 0;
+  if (!hero) return;
+  const rect = hero.getBoundingClientRect();
+  const headerHeight = sceneHeader?.getBoundingClientRect().height || 48;
+  hero.style.setProperty("--home-header-height", headerHeight + "px");
+  sceneScroll = clamp01((headerHeight - rect.top) / Math.max(1, rect.height));
+  const progress = motionPreference.matches ? 0 : sceneScroll;
+  hero.style.setProperty("--scene-fade", String(1 - smooth(0.25, 0.88, progress)));
+  hero.style.setProperty("--scene-travel", (progress * rect.height * 0.20) + "px");
+  hero.style.setProperty("--poster-zoom", String(1 + smooth(0, 0.85, progress) * 0.65));
+  hero.style.setProperty("--caption-fade", String(1 - smooth(0.08, 0.45, progress)));
+}
+function scheduleHomeScroll() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(syncHomeScroll);
+}
+if (hero) {
+  syncHomeScroll();
+  window.addEventListener("scroll", scheduleHomeScroll, { passive: true });
+  window.addEventListener("resize", scheduleHomeScroll, { passive: true });
+  motionPreference.addEventListener?.("change", scheduleHomeScroll);
+  window.addEventListener("pagehide", () => {
+    window.removeEventListener("scroll", scheduleHomeScroll);
+    window.removeEventListener("resize", scheduleHomeScroll);
+    motionPreference.removeEventListener?.("change", scheduleHomeScroll);
+    cancelAnimationFrame(scrollFrame);
+  }, { once: true });
+}
+
 if (host) {
   mountThreeScene(host, ({ THREE, scene, camera, renderer, mobile }) => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,14 +62,20 @@ if (host) {
     let hoveredObject = null;
     let pulseStartedAt = -10000;
 
-    scene.background = null;
+    scene.background = new THREE.Color("#460007");
     const cameraTarget = new THREE.Vector3(0, 0, 0);
-    const cameraEndZ = 9.2;
-    camera.position.set(0, 0.28, cameraEndZ);
+    camera.fov = 38;
+    camera.updateProjectionMatrix();
+    const cameraEndZ = 8.5;
+    const cameraBaseY = 0.68;
+    let modelLoadedAt = -10000;
+    let scrollDamped = sceneScroll;
+    camera.position.set(0, cameraBaseY, cameraEndZ);
     camera.lookAt(cameraTarget);
 
-    scene.add(new THREE.HemisphereLight("#f5f3ce", "#640011", 0.95));
-    const keyLight = new THREE.DirectionalLight("#f5f3ce", 1.65);
+    scene.fog = new THREE.FogExp2("#460007", 0.026);
+    scene.add(new THREE.HemisphereLight("#f5f3ce", "#640011", 1.15));
+    const keyLight = new THREE.DirectionalLight("#f5f3ce", 1.95);
     keyLight.position.set(-3.5, 5, 5);
     scene.add(keyLight);
     const fillLight = new THREE.DirectionalLight("#f5d84e", 0.8);
@@ -46,7 +93,62 @@ if (host) {
     let lastFrame = startTime;
     let actualHeight = 1;
 
-    // A small contact shadow grounds the original mesh in the composition.
+    // Original portfolio colors make a continuous ground plane; its soft
+    // illumination and foreshortening supply depth as the camera moves.
+    const floorCanvas = document.createElement("canvas");
+    floorCanvas.width = floorCanvas.height = 512;
+    const floorCtx = floorCanvas.getContext("2d");
+    const floorLight = floorCtx.createRadialGradient(258, 256, 8, 256, 256, 250);
+    floorLight.addColorStop(0, "#8a2330");
+    floorLight.addColorStop(.26, "#640011");
+    floorLight.addColorStop(.65, "#520009");
+    floorLight.addColorStop(1, "#460007");
+    floorCtx.fillStyle = floorLight;
+    floorCtx.fillRect(0, 0, 512, 512);
+    const floorTexture = new THREE.CanvasTexture(floorCanvas);
+    floorTexture.colorSpace = THREE.SRGBColorSpace;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40),
+      new THREE.MeshBasicMaterial({ map: floorTexture }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0, -2.6, -2);
+    scene.add(floor);
+
+    // Two small brand-mark sculptures establish a second plane of depth.
+    const pedestalMaterial = new THREE.MeshStandardMaterial({
+      color: "#640011", roughness: 0.87, metalness: 0.04
+    });
+    const markMaterial = new THREE.MeshStandardMaterial({
+      color: "#f5d84e", roughness: 0.55, metalness: 0.12
+    });
+    function makeMark(x, z, height, angle) {
+      const group = new THREE.Group();
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(.65, .72, .22, 48), pedestalMaterial);
+      base.position.y = .11;
+      group.add(base);
+      const stem = new THREE.Mesh(
+        new THREE.CylinderGeometry(.055, .08, height, 18), markMaterial);
+      stem.position.y = .22 + height / 2;
+      group.add(stem);
+      const mark = new THREE.Group();
+      for (const rotation of [-Math.PI / 4, Math.PI / 4]) {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.12, .14), markMaterial);
+        arm.rotation.z = rotation;
+        mark.add(arm);
+      }
+      mark.position.y = .22 + height + .45;
+      mark.rotation.y = angle;
+      group.add(mark);
+      group.position.set(x, -2.6, z);
+      scene.add(group);
+      return group;
+    }
+    const distantForms = [
+      makeMark(-5.3, -3.7, 0.95, .24),
+      makeMark(5.0, -3.1, 0.65, -.32)
+    ];
+
+    // A soft contact shadow grounds the original mesh in the composition.
     const shadowCanvas = document.createElement("canvas");
     shadowCanvas.width = shadowCanvas.height = 128;
     const ctx = shadowCanvas.getContext("2d");
@@ -69,7 +171,7 @@ if (host) {
       if (!proportions) return;
       const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const aspect = camera.aspect;
-      const margin = aspect < 1.15 ? 0.99 : 1.04;
+      const margin = aspect < 1.15 ? 1.12 : 1.18;
       const fitVertical = 2 * slope * cameraEndZ * margin /
         (1 + slope * proportions.z * margin);
       const fitHorizontal = 2 * slope * cameraEndZ * aspect * margin /
@@ -77,13 +179,15 @@ if (host) {
       actualHeight = Math.min(fitVertical, fitHorizontal);
       tree.scale.setScalar(actualHeight);
       tree.position.y = -actualHeight / 2;
-      shadow.position.y = tree.position.y - 0.005;
-      shadow.scale.set(actualHeight * 0.54, actualHeight * 0.48, 1);
+      floor.position.y = tree.position.y - 0.025;
+      shadow.position.y = tree.position.y - 0.012;
+      shadow.scale.set(actualHeight * 0.72, actualHeight * 0.65, 1);
+      distantForms.forEach(form => form.position.y = floor.position.y);
     }
 
     const treeAssetUrl = new URL("../../../models/Willow_01.glb", import.meta.url).href;
     host.dataset.treeStatus = "loading";
-    import("../models/willow.js?v=willow-20261218").then(({ loadWillow }) =>
+    import("../models/willow.js?v=willow-immersive-20261218").then(({ loadWillow }) =>
       loadWillow(THREE, treeAssetUrl)).then((model) => {
       if (disposed) {
         model.traverse((o) => {
@@ -102,6 +206,8 @@ if (host) {
       normalized.add(model);
       fitTree();
       shadow.visible = true;
+      modelLoadedAt = performance.now();
+      if (!reducedMotion.matches) camera.position.z = cameraEndZ + (1 - sceneScroll) * 0.7;
       renderer.render(scene, camera);
       host.dataset.treeStatus = "ready";
       window.dispatchEvent(new CustomEvent("portfolio:authored-tree-ready", {
@@ -127,13 +233,13 @@ if (host) {
     ];
     const floaterDefinitions = mobile
       ? [
-          { geometry: new THREE.OctahedronGeometry(0.18, 0), position: [-1.45, 1.45, 0.8], material: 0 },
-          { geometry: new THREE.TorusGeometry(0.19, 0.035, 8, 28), position: [2.35, -1.6, 0.65], material: 1 }
+          { geometry: new THREE.OctahedronGeometry(0.14, 0), position: [-1.05, 1.75, -0.7], material: 0 },
+          { geometry: new THREE.TorusGeometry(0.14, 0.025, 8, 28), position: [1.10, -1.4, 1.6], material: 1 }
         ]
       : [
-          { geometry: new THREE.OctahedronGeometry(0.2, 0), position: [-3.2, 1.55, 0.8], material: 0 },
-          { geometry: new THREE.TorusGeometry(0.22, 0.035, 8, 32), position: [3.2, -1.35, 0.7], material: 1 },
-          { geometry: new THREE.IcosahedronGeometry(0.17, 0), position: [3.1, 1.85, 0.35], material: 2 }
+          { geometry: new THREE.OctahedronGeometry(0.37, 0), position: [-4.0, 1.45, 1.0], material: 0 },
+          { geometry: new THREE.TorusGeometry(0.38, 0.055, 12, 48), position: [3.85, -1.32, 1.1], material: 1 },
+          { geometry: new THREE.IcosahedronGeometry(0.44, 0), position: [3.65, 2.1, -3.0], material: 2 }
         ];
 
     floaterDefinitions.forEach((definition, index) => {
@@ -221,7 +327,7 @@ if (host) {
     const finishForReducedMotion = () => {
       if (!reducedMotion.matches) return;
       fitTree();
-      camera.position.set(0, 0.28, cameraEndZ);
+      camera.position.set(0, cameraBaseY, cameraEndZ);
       camera.lookAt(cameraTarget);
       tree.rotation.set(0, 0, 0);
       floaters.forEach((object) => object.position.copy(object.userData.basePosition));
@@ -240,7 +346,9 @@ if (host) {
         pointer.x += (pointer.targetX - pointer.x) * damping;
         pointer.y += (pointer.targetY - pointer.y) * damping;
 
-        tree.rotation.y = pointer.x * 0.35 + Math.sin(elapsed * 0.32) * 0.018 + pulse * 0.045;
+        scrollDamped += (sceneScroll - scrollDamped) * (1 - Math.exp(-9 * elapsedFrame));
+        const approach = smooth(0, 0.8, scrollDamped);
+        tree.rotation.y = pointer.x * 0.25 + Math.sin(elapsed * 0.32) * 0.018 + pulse * 0.045;
         // Rotate about the grounded base; vertical movement comes from the camera.
         tree.rotation.x = 0;
         tree.rotation.z = 0;
@@ -259,12 +367,14 @@ if (host) {
           object.rotation.y += object === draggedObject ? 0 : 0.004;
         });
 
-        camera.position.x += (pointer.x * (mobile ? 0.45 : 0.90) - camera.position.x) * damping;
-        camera.position.y += (0.28 - pointer.y * (mobile ? 0.22 : 0.48) - camera.position.y) * damping;
-        camera.position.z += (cameraEndZ - pulse * 0.18 - camera.position.z) * damping;
+        camera.position.x += (pointer.x * (mobile ? 0.37 : 1.30) - camera.position.x) * damping;
+        camera.position.y += (cameraBaseY - pointer.y * (mobile ? 0.22 : 0.68) + approach * 0.22 - camera.position.y) * damping;
+        const entrance = 1 - smooth(0, 1400, time - modelLoadedAt);
+        const targetZ = cameraEndZ + entrance * 0.7 - approach * (mobile ? 2.3 : 3.2) - pulse * 0.25;
+        camera.position.z += (targetZ - camera.position.z) * damping;
         camera.lookAt(
           cameraTarget.x + pointer.x * (mobile ? 0.08 : 0.16),
-          cameraTarget.y - pointer.y * (mobile ? 0.06 : 0.11),
+          cameraTarget.y - pointer.y * (mobile ? 0.08 : 0.17) + approach * 0.2,
           cameraTarget.z
         );
       },

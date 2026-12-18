@@ -17,3 +17,8 @@ Willow_01-preview.webp is a transparent render of the same GLB used while
 the interactive model loads, or when WebGL is unavailable. Home applies
 a golden material palette and a simple tapered leaf opacity mask because
 the referenced original texture images were not included.
+
+Willow_01-scene.webp and Willow_01-scene-mobile.webp are renders of the
+opening scene for desktop and mobile. They display during the 3D load
+and when WebGL is not available. The Home camera responds to pointer
+movement and approaches the willow as the page scrolls into the title.
