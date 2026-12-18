@@ -1,5 +1,6 @@
 import { mountThreeScene } from "../core/scene-runtime.js";
 import { createBloomingTree } from "../models/blooming-tree.js";
+import { loadFbxTree } from "../models/fbx-tree-loader.js";
 
 const host = document.querySelector("[data-scene-host='home']");
 const hero = document.querySelector(".s-home .hero");
@@ -36,9 +37,20 @@ if (host) {
     fillLight.position.set(4, 1, -3);
     scene.add(fillLight);
 
-    const tree = createBloomingTree(THREE, { mobile });
+    let tree = createBloomingTree(THREE, { mobile });
     tree.scale.setScalar(baseScale * 0.92);
     scene.add(tree);
+
+    // Keep the procedural tree as a safe fallback while the authored FBX loads.
+    loadFbxTree(THREE, "assets/models/Willow_01.FBX", { mobile }).then((fbxTree) => {
+      if (!fbxTree) return;
+      scene.remove(tree);
+      tree = fbxTree;
+      tree.scale.setScalar(baseScale * 0.92);
+      scene.add(tree);
+    }).catch((error) => {
+      console.warn("Authored tree FBX could not be loaded; using fallback tree.", error);
+    });
 
     const growth = tree.userData.growthAnimations || [];
     const cameraTarget = new THREE.Vector3(0, 0.04, 0);
