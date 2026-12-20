@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#640011">
+<title>Digital Garden — Zhuldyz Tashbolat · Preview</title>
+<link rel="icon" href="/Project_MMS/assets/images/flower-cursor.svg">
+<link rel="preload" as="font" href="/Project_MMS/assets/fonts/anton-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/Project_MMS/assets/models/Willow_01-scene.webp">
+<link rel="stylesheet" href="./garden.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script defer src="./garden.js"></script>
+<script defer src="./objects.js"></script>
+<script defer src="./scenes.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<filter id="matte" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feColorMatrix values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   -4.6 3.7 .7 1.66 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .06 .48 .94 1"/></feComponentTransfer></filter>
+<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".12 .4 .96"/><feFuncG type="table" tableValues="0 0 .95"/><feFuncB type="table" tableValues=".02 .067 .81"/></feComponentTransfer></filter>
+<symbol id="spark" viewBox="0 0 60 60"><path fill="currentColor" d="M30 0Q32 28 60 30Q32 32 30 60Q28 32 0 30Q28 28 30 0"/></symbol>
+</defs></svg>
+<div class="sprouting" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 86Q57 56 46 33M49 51Q21 54 14 26Q39 24 49 51M51 68Q83 65 89 37Q57 39 51 68"/><ellipse cx="50" cy="87" rx="10" ry="5"/></svg></div>
+<header id="bar">
+<a class="logo" href="#home"><img src="/Project_MMS/assets/images/flower-cursor.svg" alt=""> Z. Tashbolat</a>
+<nav aria-label="Explore"><a href="#work">Work</a><a href="#about">About</a><a href="#bloom">Bloom</a><a href="#branding">Branding</a><a href="#contact">Contact</a></nav>
+<div class="right"><button id="snd" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button><button id="menu" aria-haspopup="dialog">Menu <span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M1 12h22M4 4l16 16M4 20L20 4"/></svg></span></button></div>
+</header>
+<main>
+<div id="home">
+<div class="sticky">
+<section id="hero" aria-labelledby="garden-title">
+<div class="halo"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<h1 id="garden-title"><span>Digital</span> <span>Garden</span></h1>
+<div class="edition">A portfolio by Zhuldyz Tashbolat</div>
+<div class="tree" aria-hidden="true"><img src="/Project_MMS/assets/models/Willow_01-scene.webp" alt="" fetchpriority="high"></div>
+<div id="objects"><canvas aria-hidden="true"></canvas></div>
+<div class="hero-bottom"><div>Graphic design<br>&amp; multimedia</div>
+<a class="down" href="#work">Scroll to explore <span aria-hidden="true">↓</span></a>
+<div>Almaty, KZ<br>Portfolio / 2026</div></div>
+</section>
+<section id="index" aria-label="Portfolio index" inert>
+<div id="rings"><svg id="cut" viewBox="-242 -242 484 484" aria-hidden="true"></svg><span id="ring-label"></span></div>
+<div class="worklist"><small>01 / Six directions</small><h2>Work index</h2>
+<div class="rows"></div></div>
+</section>
+</div>
+<div id="work"></div>
+</div>
+<div id="ticker" aria-hidden="true"><div class="marq"></div><div class="marq outline"></div></div>
+<section id="about" class="spread">
+<div class="bio"><small>02 / About me</small>
+<h2>Zhuldyz<br>Tashbolat</h2><p>I’m a graphic design and multimedia student in Almaty. I design visual identities, build collages and experiment with motion.</p>
+<div class="tools">Illustrator &nbsp;✳︎&nbsp; Photoshop &nbsp;✳︎&nbsp; Figma</div>
+<button class="under" data-show="0">View image projects <span>↗︎</span></button></div>
+<div><button id="lens" aria-pressed="false" aria-label="Toggle full colour for Out of Habitat"><img alt="A puffin on a mossy branch in a forest" loading="lazy" src="/Project_MMS/assets/images/work/puffin-forest.webp"><img alt="" loading="lazy" src="/Project_MMS/assets/images/work/puffin-forest.webp"><i></i></button>
+<div class="legend"><span>Out of Habitat</span><span id="look">Hold to widen · Tap for colour</span></div></div>
+</section>
+<section id="bloom">
+<div class="bloomtitle"><small>03 / Plant a flower</small><h2>Emotion <em>in</em> bloom</h2></div>
+<canvas id="bed" tabindex="0" role="button" aria-label="Plant a flower. Press Enter or click anywhere in the garden."></canvas>
+<div class="garden-controls"><span id="quantity" aria-live="polite">Tap anywhere to plant</span><div><button id="undo">Undo</button><button id="clear">Reset</button></div></div>
+</section>
+<section id="branding">
+<small>04 / Visual identities</small><h2>Branding</h2>
+<div class="packets"></div>
+<div class="openline"><span id="packName">Open a seed packet</span><button class="under" id="openBrand" hidden>View project ↗︎</button></div>
+</section>
+<section id="contact">
+<canvas aria-hidden="true"></canvas>
+<div class="hello"><small>05 / Contact</small><h2>Let’s grow<br><em>something</em> together.</h2>
+<nav aria-label="Contact"><a target="_blank" rel="noopener" href="https://t.me/Juzy_0">Telegram ↗︎</a><a target="_blank" rel="noopener" href="https://www.behance.net/48ed7a29">Behance ↗︎</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/zhuldyz-tashbolat-7602aa300/">LinkedIn ↗︎</a></nav></div>
+<footer><span>© Z. Tashbolat 2026</span><button data-game>Play 404 ✳︎</button><a href="#home">Back to top ↑</a></footer>
+</section>
+</main>
+<dialog id="panel"><button class="close" aria-label="Close">Close ×</button>
+<div id="dial" class="modalScene" hidden><div class="dial-art"><canvas aria-label="Sundial menu. Use arrows and Enter." tabindex="0"></canvas><p>Move the sun to cast a shadow</p></div>
+<div class="worklist"><small>Sundial / Menu</small><h2>Explore</h2><div class="rows"></div>
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#about">About</a><a href="#bloom">Bloom</a><a href="#contact">Contact</a><button data-game>Play 404</button></nav></div></div>
+<div id="lost" class="modalScene" hidden><canvas aria-label="Catch the moving orb" tabindex="0"></canvas>
+<div class="lost-title"><small>Garden game / 404</small><h2>Lost?</h2><p id="mp">Catch the light five times.</p><p id="mc" aria-live="polite">Caught 0 / 5</p><button id="replay" hidden>Play again ↻</button><a href="#home">Go home ↑</a></div></div>
+<div id="project" class="modalScene" hidden><div class="project-title"><small></small><h2></h2></div><div id="media"></div><div id="paging"><button id="prev" aria-label="Previous work">← Prev</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next work">Next →</button></div></div>
+</dialog>
+<audio id="music" loop preload="none" src="/Project_MMS/assets/audio/under-the-willow.mp3"></audio>
+<canvas id="vine" aria-hidden="true"></canvas><canvas id="marks" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"></div>
+</body>
+</html>
